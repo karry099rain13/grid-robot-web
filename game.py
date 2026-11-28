@@ -70,6 +70,8 @@ class World:
             if action not in ("forward", "back", "turnL", "turnR"):
                 return False, E_BAD_ACTION
             # ★ 补丁一（EMBODIED-TASK.md 第 2 步）在这行注释之后插入 ★
+            if r.mode == "going":
+                return False, E_GO_BUSY
             if action == "turnL":
                 r.facing = TURN_LEFT[r.facing]
                 r.mode = "free"
@@ -126,7 +128,7 @@ class World:
             route = self.find_route((self.robot.x, self.robot.y), target)
             if route is None:
                 # ★ 补丁二（EMBODIED-TASK.md 第 3 步）：把下面这行的 CANNOT_GO 换成 E_ROUTE_BROKEN ★
-                return False, CANNOT_GO
+                return False, E_ROUTE_BROKEN
             self.robot.mode = "going"
             self.go_state = {"route": route, "step": 0, "target": list(target)}
 
