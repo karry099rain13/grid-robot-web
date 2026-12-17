@@ -129,6 +129,12 @@ class World:
             if route is None:
                 # ★ 补丁二（EMBODIED-TASK.md 第 3 步）：把下面这行的 CANNOT_GO 换成 E_ROUTE_BROKEN ★
                 return False, E_ROUTE_BROKEN
+            # 目标就是当前格：路线只有起点，无需启动线程。
+            # 否则 run() 会访问 route[1] 越界崩溃，going 状态永远无法解除（手动控制被永久锁定）。
+            if len(route) <= 1:
+                self.robot.mode = "free"
+                self.go_state = None
+                return True, None
             self.robot.mode = "going"
             self.go_state = {"route": route, "step": 0, "target": list(target)}
 
@@ -139,6 +145,10 @@ class World:
                 with self.LOCK:
                     st = self.go_state
                     if st is None or not getattr(t, "keep", True):
+                        return
+                    if st["step"] >= len(st["route"]) - 1:
+                        self.robot.mode = "free"
+                        self.go_state = None
                         return
                     st["step"] += 1
                     r = self.robot

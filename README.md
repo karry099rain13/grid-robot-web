@@ -38,6 +38,12 @@ docker run -d --name robot -p 5000:5000 grid-robot-web
 <!-- 结业前填写：docker push 后把这行下面的占位替换成真实地址 -->
 `ghcr.io/karry099rain13/grid-robot-web:latest`
 
+## 在线演示
+
+无需本地环境，打开即可操作巡检机器人仿真：
+
+https://patrol-robot-sim.app.workbuddy.host/?sharecode=YR3DEIVOQE
+
 ## 验收对照（基础版 7 项）
 
 | 验收项 | 位置 |

@@ -2,6 +2,8 @@
 
 本地运行：python app.py   →   http://127.0.0.1:5000
 """
+import os
+
 from flask import Flask, jsonify, request, send_from_directory
 
 from game import (world, E_BAD_ACTION, E_BAD_TARGET, E_OUT_OF_RANGE, E_HIT_WALL,
@@ -91,4 +93,4 @@ def api_reset():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

@@ -37,7 +37,7 @@
 
   <div id="msg"></div>
   <div id="state">loading…</div>
-  <div class="tip">前往途中手动移动会被锁定——这是异常处理守卫（具身智能方向任务）。</div>
+  <div class="tip">前往途中手动移动会被锁定——这是异常处理守卫（具身智能方向任务）。到达目标后自动恢复；想提前恢复点「取消前往」，回到初始位置点「重置」。</div>
 
 <script>
 const COLS = 12, ROWS = 9, CELL = 36;
@@ -76,8 +76,10 @@ async function refresh() {
   const s = await api("/api/state");
   robot = s.robot; go = s.go; draw();
   document.getElementById("state").textContent =
-    `位置 (${robot.x}, ${robot.y}) · 朝向 ${robot.facing} · 模式 ${robot.mode}` +
-    (go.active ? ` · 前往中 ${go.step}/${go.total} → (${go.target})` : "");
+    `位置 (${robot.x}, ${robot.y}) · 朝向 ${robot.facing} · ` +
+    (go.active
+      ? `自动前往中 ${go.step}/${go.total} → (${go.target}) · 手动控制已锁定（点「取消前往」解除）`
+      : `模式 ${robot.mode} · 手动控制可用`);
   if (!robot.note) showMsg("");
 }
 
